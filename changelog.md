@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 2026-11-30
+
+### Fixed
+
+- Sandboxed jinja2 template processing in `use_hf_model` to prevent harm from malicious code in chat templates
+
 ## 1.0
 
 ### Changed
