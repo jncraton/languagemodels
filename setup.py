@@ -5,7 +5,7 @@ with open("readme.md", "r") as fh:
 
 setuptools.setup(
     name="languagemodels",
-    version="1.0.0",
+    version="1.0.1",
     author="Jon Craton",
     author_email="jon@joncraton.com",
     description="Simple inference for large language models",

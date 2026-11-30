@@ -361,7 +361,8 @@ class Config(dict):
         # We defer importing jinja2 until this point as it is only needed
         # for interpolating hf model chat templates and does not need
         # to be installed unless this method is used
-        from jinja2 import Environment, BaseLoader
+        from jinja2 import BaseLoader
+        from jinja2.sandbox import ImmutableSandboxedEnvironment
 
         tok_config = hf_hub_download(
             hf_path, "tokenizer_config.json", revision=revision
@@ -370,7 +371,7 @@ class Config(dict):
         with open(tok_config) as f:
             chat_template = json.load(f)["chat_template"]
 
-        env = Environment(loader=BaseLoader())
+        env = ImmutableSandboxedEnvironment(loader=BaseLoader())
 
         template = env.from_string(chat_template)
 
