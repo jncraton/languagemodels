@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "languagemodels"
-version = "1.0.2"
+version = "1.1.0"
 description = "Simple inference for large language models"
 readme = "readme.md"
 authors = [
