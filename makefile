@@ -3,23 +3,23 @@ all: lint test
 .PHONY: test test-base lint format spellcheck upload clean
 
 test-base:
-	LANGUAGEMODELS_INSTRUCT_MODEL="t5gemma-s-s-prefixlm-it" python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/inference.py
-	python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
-	LANGUAGEMODELS_INSTRUCT_MODEL="LaMini-Flan-T5-248M" python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/inference.py
-	LANGUAGEMODELS_INSTRUCT_MODEL="Qwen3-0.6B" python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/inference.py
+	LANGUAGEMODELS_INSTRUCT_MODEL="t5gemma-s-s-prefixlm-it" uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/inference.py
+	uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
+	LANGUAGEMODELS_INSTRUCT_MODEL="LaMini-Flan-T5-248M" uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/inference.py
+	LANGUAGEMODELS_INSTRUCT_MODEL="Qwen3-0.6B" uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/inference.py
 
 test: test-base
-	env LANGUAGEMODELS_MAX_RAM=large python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
-	env LANGUAGEMODELS_MAX_RAM=xl python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
+	env LANGUAGEMODELS_MAX_RAM=large uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
+	env LANGUAGEMODELS_MAX_RAM=xl uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
 
 test-perf:
 	PYTHONPATH=. python3 test/perf.py
 
 test-commercial:
-	env LANGUAGEMODELS_SIZE=small LANGUAGEMODELS_MODEL_LICENSE="apache|mit|bsd" python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
-	env LANGUAGEMODELS_MODEL_LICENSE="apache|mit|bsd" python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
-	env LANGUAGEMODELS_SIZE=large LANGUAGEMODELS_MODEL_LICENSE="apache|mit|bsd" python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
-	env LANGUAGEMODELS_SIZE=xl LANGUAGEMODELS_MODEL_LICENSE="apache|mit|bsd" python3 -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
+	env LANGUAGEMODELS_SIZE=small LANGUAGEMODELS_MODEL_LICENSE="apache|mit|bsd" uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
+	env LANGUAGEMODELS_MODEL_LICENSE="apache|mit|bsd" uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
+	env LANGUAGEMODELS_SIZE=large LANGUAGEMODELS_MODEL_LICENSE="apache|mit|bsd" uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
+	env LANGUAGEMODELS_SIZE=xl LANGUAGEMODELS_MODEL_LICENSE="apache|mit|bsd" uv run -m doctest -o ELLIPSIS -o NORMALIZE_WHITESPACE languagemodels/*.py
 
 lint:
 	uvx flake8 --max-line-length 88 --extend-ignore E203,F401 languagemodels/__init__.py
