@@ -1,4 +1,0 @@
-huggingface_hub
-ctranslate2>=4.6.3
-tokenizers
-requests
