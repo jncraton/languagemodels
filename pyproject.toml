@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "languagemodels"
+version = "1.0.2"
+description = "Simple inference for large language models"
+readme = "readme.md"
+authors = [
+    { name = "Jon Craton", email = "jon@joncraton.com" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "huggingface_hub",
+    "ctranslate2>=4.6.3",
+    "tokenizers<1.0",
+    "requests",
+]
+
+[project.urls]
+Homepage = "https://github.com/jncraton/languagemodels"
+
+[tool.hatch.build.targets.wheel]
+packages = ["languagemodels"]
