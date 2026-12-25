@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 2026-12-25
+
+### Fixed
+
+- Properly handle semantic search query counts requesting less than one result
+
 ## 1.0.2 2026-12-25
 
 ### Fixed
