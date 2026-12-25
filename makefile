@@ -30,7 +30,7 @@ format:
 
 doc:
 	mkdir -p doc
-	python3 -m pdoc -o doc languagemodels
+	uv run --with pdoc -m pdoc -o doc languagemodels
 
 paper.pdf: paper.md paper.bib
 	pandoc $< --citeproc --pdf-engine=xelatex -o $@
