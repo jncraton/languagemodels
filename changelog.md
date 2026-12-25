@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 2026-12-25
+
+### Fixed
+
+- Pin `tokenizers` to pre-1.0 release to avoid breaking changes
+
 ## 1.0.1 2026-11-30
 
 ### Fixed

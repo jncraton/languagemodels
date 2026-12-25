@@ -5,7 +5,7 @@ with open("readme.md", "r") as fh:
 
 setuptools.setup(
     name="languagemodels",
-    version="1.0.1",
+    version="1.0.2",
     author="Jon Craton",
     author_email="jon@joncraton.com",
     description="Simple inference for large language models",
@@ -22,7 +22,7 @@ setuptools.setup(
     install_requires=[
         "huggingface_hub",
         "ctranslate2>=4.6.3",
-        "tokenizers",
+        "tokenizers<1.0",
         "requests",
        ],
 )
